@@ -1,0 +1,14 @@
+{
+  "expected": [
+    {
+      "rule": "DEP001",
+      "file": "requirements.txt",
+      "line": 2
+    },
+    {
+      "rule": "DEP004",
+      "file": "auth.py",
+      "line": 2
+    }
+  ]
+}

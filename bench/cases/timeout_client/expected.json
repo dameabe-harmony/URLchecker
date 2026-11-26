@@ -1,0 +1,9 @@
+{
+  "expected": [
+    {
+      "rule": "PY001",
+      "file": "client.py",
+      "line": 7
+    }
+  ]
+}

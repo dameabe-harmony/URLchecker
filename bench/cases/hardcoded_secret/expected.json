@@ -1,0 +1,14 @@
+{
+  "expected": [
+    {
+      "rule": "SEC001",
+      "file": "config.py",
+      "line": 3
+    },
+    {
+      "rule": "SEC100",
+      "file": "config.py",
+      "line": 4
+    }
+  ]
+}

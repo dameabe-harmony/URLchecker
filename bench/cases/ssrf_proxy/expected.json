@@ -1,0 +1,9 @@
+{
+  "expected": [
+    {
+      "rule": "PY003",
+      "file": "app.py",
+      "line": 10
+    }
+  ]
+}

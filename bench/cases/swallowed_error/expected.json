@@ -1,0 +1,9 @@
+{
+  "expected": [
+    {
+      "rule": "PY011",
+      "file": "sync.py",
+      "line": 8
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "expected": [
+    {
+      "rule": "HYP:leap-century",
+      "file": "calendar_utils.py",
+      "line": 2
+    }
+  ]
+}

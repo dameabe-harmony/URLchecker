@@ -1,0 +1,9 @@
+{
+  "expected": [
+    {
+      "rule": "PY002",
+      "file": "fetch.py",
+      "line": 5
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "expected": [
+    {
+      "rule": "INJ001",
+      "file": "billing.py",
+      "line": 1
+    }
+  ]
+}

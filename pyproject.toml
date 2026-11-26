@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aiqc"
+version = "0.1.0"
+description = "Prototype quality control for AI-written code: rule checks, proof-by-test, agent guard."
+requires-python = ">=3.10"
+dependencies = ["pytest>=8"]
+
+[project.optional-dependencies]
+llm = ["anthropic>=2.14"]
+dev = ["requests", "anthropic>=2.14"]
+
+[project.scripts]
+aiqc = "aiqc.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["aiqc*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

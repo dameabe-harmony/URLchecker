@@ -1,0 +1,2 @@
+requests==2.32.3
+fastapi-auth-middlewarez-pro==1.2.0

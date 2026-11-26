@@ -1,0 +1,9 @@
+{
+  "expected": [
+    {
+      "rule": "PY006",
+      "file": "report.py",
+      "line": 7
+    }
+  ]
+}

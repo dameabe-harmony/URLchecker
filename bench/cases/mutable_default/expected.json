@@ -1,0 +1,9 @@
+{
+  "expected": [
+    {
+      "rule": "PY012",
+      "file": "cart.py",
+      "line": 1
+    }
+  ]
+}

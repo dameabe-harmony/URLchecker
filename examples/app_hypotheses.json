@@ -1,0 +1,31 @@
+[
+  {
+    "id": "discord-failure-silent",
+    "file": "app.py",
+    "line": 38,
+    "category": "silent-failure",
+    "severity": "high",
+    "claim": "When Discord rejects the webhook (bad or deleted URL), send_discord_alert neither raises nor returns a failure, so the user believes alerts are working when none arrive.",
+    "fix_hint": "Check resp.status_code / raise_for_status(), return False on failure, and show st.error in the UI.",
+    "test_code": "import sys\nfrom unittest import mock\n\nst = mock.MagicMock()\nst.sidebar.selectbox.return_value = \"Every 1 minute\"\nst.sidebar.checkbox.return_value = False\nst.button.return_value = False\nst.columns.return_value = [mock.MagicMock(), mock.MagicMock()]\nsys.modules[\"streamlit\"] = st\n\nimport app  # noqa: E402\n\n\ndef test_rejected_webhook_is_reported():\n    rejected = mock.MagicMock(status_code=404, ok=False)\n    rejected.raise_for_status.side_effect = Exception(\"404 Unknown Webhook\")\n    with mock.patch.object(app.requests, \"post\", return_value=rejected):\n        try:\n            result = app.send_discord_alert(\"https://discord.com/api/webhooks/1/bad\", \"hi\")\n        except Exception:\n            return  # raising is an acceptable way to surface the failure\n    assert result is False, f\"delivery failure was not reported (returned {result!r})\"\n"
+  },
+  {
+    "id": "error-looks-like-absent",
+    "file": "app.py",
+    "line": 57,
+    "category": "logic",
+    "severity": "medium",
+    "claim": "An unreachable site and a page without the text both return found=False, so the monitor cannot tell 'site down' from 'text absent' (and never alerts that monitoring itself is broken).",
+    "fix_hint": "Return a three-state result (found / absent / error) and alert on repeated errors.",
+    "test_code": "import sys\nfrom unittest import mock\n\nst = mock.MagicMock()\nst.sidebar.selectbox.return_value = \"Every 1 minute\"\nst.sidebar.checkbox.return_value = False\nst.button.return_value = False\nst.columns.return_value = [mock.MagicMock(), mock.MagicMock()]\nsys.modules[\"streamlit\"] = st\n\nimport app  # noqa: E402\n\n\ndef test_error_is_distinguishable_from_absent():\n    with mock.patch.object(app.requests, \"get\", side_effect=app.requests.exceptions.ConnectionError(\"down\")):\n        error_state, _ = app.check_target(\"https://example.com\", \"x\")\n    page = mock.MagicMock(text=\"nothing here\")\n    with mock.patch.object(app.requests, \"get\", return_value=page):\n        absent_state, _ = app.check_target(\"https://example.com\", \"x\")\n    assert error_state != absent_state, \"site-down and text-absent return the same status\"\n"
+  },
+  {
+    "id": "found-detection-wrong",
+    "file": "app.py",
+    "line": 52,
+    "category": "logic",
+    "severity": "high",
+    "claim": "check_target fails to detect the search string when it is present on the page.",
+    "test_code": "import sys\nfrom unittest import mock\n\nst = mock.MagicMock()\nst.sidebar.selectbox.return_value = \"Every 1 minute\"\nst.sidebar.checkbox.return_value = False\nst.button.return_value = False\nst.columns.return_value = [mock.MagicMock(), mock.MagicMock()]\nsys.modules[\"streamlit\"] = st\n\nimport app  # noqa: E402\n\n\ndef test_detects_present_string():\n    page = mock.MagicMock(text=\"<p>Tickets Coming Soon</p>\")\n    with mock.patch.object(app.requests, \"get\", return_value=page):\n        found, msg = app.check_target(\"https://example.com\", \"Coming Soon\")\n    assert found is True and \"FOUND\" in msg\n"
+  }
+]

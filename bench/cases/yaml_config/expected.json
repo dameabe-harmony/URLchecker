@@ -1,0 +1,9 @@
+{
+  "expected": [
+    {
+      "rule": "PY009",
+      "file": "loader.py",
+      "line": 6
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+bench/
+tests/
+examples/
+aiqc/
+.venv/

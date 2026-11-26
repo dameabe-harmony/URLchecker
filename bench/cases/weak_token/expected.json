@@ -1,0 +1,9 @@
+{
+  "expected": [
+    {
+      "rule": "PY007",
+      "file": "tokens.py",
+      "line": 6
+    }
+  ]
+}
